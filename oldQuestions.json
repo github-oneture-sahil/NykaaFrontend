@@ -1,0 +1,136 @@
+{
+    "questions": [
+        {
+            "attribute": "brand",
+            "question": "Which brand(s) do you prefer for Eyeliner? (You can select multiple)",
+            "question_type": "multiple",
+            "allow_multiple": true,
+            "has_custom_attribute": true,
+            "options": [
+                {
+                    "value": "maybelline new york",
+                    "label": "maybelline new york",
+                    "selected": false
+                },
+                {
+                    "value": "No Preference",
+                    "label": "No Preference",
+                    "selected": false
+                }
+            ]
+        },
+        {
+            "attribute": "color",
+            "question": "What Color do you prefer?",
+            "question_type": "single",
+            "allow_multiple": false,
+            "has_custom_attribute": true,
+            "options": [
+                {
+                    "value": "black",
+                    "label": "black",
+                    "selected": false
+                },
+                {
+                    "value": "white",
+                    "label": "white",
+                    "selected": false
+                }
+            ]
+        },
+        {
+            "attribute": "finish",
+            "question": "What Finish do you prefer?",
+            "question_type": "single",
+            "allow_multiple": false,
+            "has_custom_attribute": true,
+            "options": [
+                {
+                    "value": "matte",
+                    "label": "matte",
+                    "selected": false
+                },
+                {
+                    "value": "glossy",
+                    "label": "glossy",
+                    "selected": false
+                }
+            ]
+        },
+        {
+            "attribute": "shade",
+            "question": "What Shade do you prefer?",
+            "question_type": "single",
+            "allow_multiple": false,
+            "has_custom_attribute": true,
+            "options": [
+                {
+                    "value": "drop",
+                    "label": "drop",
+                    "selected": false
+                },
+                {
+                    "value": "defend",
+                    "label": "defend",
+                    "selected": false
+                },
+                {
+                    "value": "ride",
+                    "label": "ride",
+                    "selected": false
+                },
+                {
+                    "value": "punch",
+                    "label": "punch",
+                    "selected": false
+                },
+                {
+                    "value": "switch",
+                    "label": "switch",
+                    "selected": false
+                },
+                {
+                    "value": "shake",
+                    "label": "shake",
+                    "selected": false
+                }
+            ]
+        },
+        {
+            "attribute": "price",
+            "question": "What's your budget for Eyeliner?",
+            "question_type": "single",
+            "is_price_range": true,
+            "has_custom_attribute": false,
+            "min_value": 0,
+            "max_value": 5000,
+            "options": [
+                {
+                    "value": "Under ₹500",
+                    "label": "Under ₹500",
+                    "selected": false
+                },
+                {
+                    "value": "₹500-₹1000",
+                    "label": "₹500-₹1000",
+                    "selected": false
+                },
+                {
+                    "value": "₹1000-₹2000",
+                    "label": "₹1000-₹2000",
+                    "selected": false
+                },
+                {
+                    "value": "₹2000-₹3000",
+                    "label": "₹2000-₹3000",
+                    "selected": false
+                },
+                {
+                    "value": "Above ₹3000",
+                    "label": "Above ₹3000",
+                    "selected": false
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,105 @@
+{
+    "category": "Eyeliner",
+    "selected_facets": [
+        "brand",
+        "price_band",
+        "gender",
+        "finish",
+        "coverage",
+        "luxury"
+    ],
+    "questions": [
+        {
+            "facet": "brand",
+            "prompt": "Which brand would you prefer?",
+            "values": [
+                "Anastasia Beverly Hills",
+                "Benefit Cosmetics",
+                "Bobbi Brown",
+                "By Terry",
+                "Charlotte Tilbury",
+                "Clinique",
+                "Colorbar",
+                "ColourPop",
+                "DIOR",
+                "ETUDE HOUSE",
+                "Estee Lauder",
+                "Givenchy",
+                "Huda Beauty",
+                "Jeffree Star Cosmetics",
+                "Kay Beauty",
+                "L'Oreal Paris",
+                "L.A. Girl",
+                "Lakme",
+                "Lakme|Beauty Award Winners",
+                "Lancome",
+                "M.A.C",
+                "Maybelline New York",
+                "NARS",
+                "NYX Professional Makeup",
+                "Nykaa Cosmetics",
+                "Nykaa Cosmetics|Lakme Salon",
+                "PAT McGRATH LABS",
+                "PIXI",
+                "Paese Cosmetics",
+                "Shiseido",
+                "Stila Cosmetics",
+                "Too Faced",
+                "Urban Decay",
+                "e.l.f. Cosmetics"
+            ]
+        },
+        {
+            "facet": "price_band",
+            "prompt": "What price range are you looking at?",
+            "values": [
+                "Under 500",
+                "500-999",
+                "1000-1999",
+                "2000+"
+            ]
+        },
+        {
+            "facet": "gender",
+            "prompt": "Who are you shopping for?",
+            "values": [
+                "Female",
+                "Unisex"
+            ]
+        },
+        {
+            "facet": "finish",
+            "prompt": "What finish do you like?",
+            "values": [
+                "Creme",
+                "Duochrome",
+                "Gel",
+                "Glossy",
+                "Luminous",
+                "Matte",
+                "Metallic",
+                "Natural",
+                "Radiant",
+                "Satin",
+                "Shimmer",
+                "Special Effects"
+            ]
+        },
+        {
+            "facet": "coverage",
+            "prompt": "What coverage level do you want?",
+            "values": [
+                "Full Coverage",
+                "Medium Coverage"
+            ]
+        },
+        {
+            "facet": "luxury",
+            "prompt": "Do you prefer luxury products?",
+            "values": [
+                "No",
+                "Yes"
+            ]
+        }
+    ]
+}
