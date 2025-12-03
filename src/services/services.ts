@@ -110,6 +110,7 @@ export async function StoreList(){
     method: "GET",
     headers: {
       "Content-Type": "application/json",
+      "ngrok-skip-browser-warning": "true",
     },
   });
   if (!response.ok) {
