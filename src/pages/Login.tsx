@@ -25,30 +25,48 @@ import { Card } from "@/components/ui/card";
 import { useToast } from "@/components/ui/use-toast";
 import { login, StoreList } from "@/services/services";
 import { useNavigate } from "react-router-dom";
+import { add } from "date-fns";
 
 const Login = () => {
   const [mode, setMode] = useState("login");
   const [storeId, setStoreId] = useState("");
+  const [userName, setUserName] = useState("");
   const [password, setPassword] = useState("");
   const [userType, setUserType] = useState("");
   const [search, setSearch] = useState("");
+  const [nearbyStore, setNearByStore] = useState("");
   const [selectedStore, setSelectedStore] = useState("");
+  const [selectedNearbyStore, setSelectedNearbyStores] = useState([]);
   const [loading, setLoading] = useState(false);
-  const [storeList, setStoreList] = useState([]);
+  // const [storeList, setStoreList] = useState([]);
   const { toast } = useToast();
   const navigate = useNavigate();
 
-  // let stores = ["R City", "Phoenix Marketcity", "Odien"];
-  
+  const storeList = ["Phoniex Marketcity", "R city", "Odien"];
 
   const filteredStores =
     search.length >= 2
       ? storeList.filter((s) => s.toLowerCase().includes(search.toLowerCase()))
       : [];
 
+  const filteredNearbyStores =
+    nearbyStore.length >= 2
+      ? storeList.filter((s) =>
+          s.toLowerCase().includes(nearbyStore.toLowerCase())
+        )
+      : [];
+
   const handleSelect = (store) => {
     setSelectedStore(store);
     setSearch(store);
+  };
+
+  const addNearByStore = (store) => {
+    setNearByStore('');
+    if (selectedNearbyStore.length < 3) {
+      setSelectedNearbyStores((prev) => [...prev, store]);
+      console.log("Updated Stores:", selectedNearbyStore);
+    }
   };
 
   const handleLogin = async (e: React.FormEvent) => {
@@ -81,18 +99,21 @@ const Login = () => {
     }
   };
 
-  const getStoreList = async() =>{
-    try{
-      setStoreList(await StoreList());
-    }
-    catch(error){
-      toast({
-        title: "Error",
-        description: "Failed to load store list.",
-        variant: "destructive",
-      });
-    }
-  }
+  // const getStoreList = async() =>{
+  //   try{
+  //     const storeListData = await StoreList();
+  //     if(storeListData.status==200){
+  //       setStoreList(storeListData);
+  //     }
+  //   }
+  //   catch(error){
+  //     toast({
+  //       title: "Error",
+  //       description: "Failed to load store list.",
+  //       variant: "destructive",
+  //     });
+  //   }
+  // }
 
   const handleManagerLogin = () => {
     // TODO: Implement manager login logic or redirect
@@ -103,15 +124,17 @@ const Login = () => {
   };
 
   const resetForm = () => {
+    setUserName("");
     setStoreId("");
     setPassword("");
     setSearch("");
     setUserType("");
   };
 
-  useEffect(()=>{
-    getStoreList();
-  },[]);
+  useEffect(() => {
+    //getStoreList();
+    console.log("Updated Stores:", selectedNearbyStore);
+  }, [selectedNearbyStore]);
 
   return (
     <div className="min-h-screen bg-background flex items-center justify-center p-4">
@@ -140,7 +163,7 @@ const Login = () => {
         {mode == "login" && (
           <form onSubmit={handleLogin} className="space-y-4">
             <Input
-              placeholder="User Email"
+              placeholder="Email"
               value={storeId}
               onChange={(e) => setStoreId(e.target.value)}
               disabled={loading}
@@ -163,12 +186,18 @@ const Login = () => {
         {mode == "signup" && (
           <form onSubmit={handleLogin} className="space-y-4">
             <Input
-              placeholder="User Email"
+              placeholder="Username"
+              value={userName}
+              onChange={(e) => setUserName(e.target.value)}
+              disabled={loading}
+              className="bg-white"
+            />
+            <Input
+              placeholder="Email"
               value={storeId}
               onChange={(e) => setStoreId(e.target.value)}
               disabled={loading}
               className="bg-white"
-              autoFocus
             />
             <Input
               type="password"
@@ -182,18 +211,18 @@ const Login = () => {
               <input
                 type="text"
                 value={search}
-                placeholder="Search store..."
+                placeholder="Search a store"
                 className="border w-full p-2 rounded-md focus:outline-none"
                 onChange={(e) => setSearch(e.target.value)}
               />
 
-              {search.length > 0 && search.length < 2 && (
+              {search.length>0 && search.length < 2 && (
                 <p className="text-gray-500 text-sm mt-2">
                   Type at least <strong>2 characters</strong> to search...
                 </p>
               )}
 
-              {selectedStore=="" && filteredStores.length > 0 && (
+              {selectedStore.length<=0 && filteredStores.length > 0 && (
                 <ul className="mt-2 border rounded-md bg-white max-h-40 overflow-y-auto">
                   {filteredStores.map((store, index) => (
                     <li
@@ -211,16 +240,58 @@ const Login = () => {
                 <p className="text-red-500 text-sm mt-2">No stores found.</p>
               )}
             </div>
+            <div className="w-full max-w-md mx-auto mt-6">
+              <input
+                type="text"
+                value={nearbyStore}
+                placeholder="Search nearby stores"
+                className="border w-full p-2 rounded-md focus:outline-none"
+                onChange={(e) => setNearByStore(e.target.value)}
+              />
 
-            <Select onValueChange={(val) => setUserType(val)}>
-              <SelectTrigger className="bg-white">
-                <SelectValue placeholder="Select user type" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="advisor">Advisor</SelectItem>
-                <SelectItem value="manager">Manager</SelectItem>
-              </SelectContent>
-            </Select>
+              {nearbyStore.length > 0 && nearbyStore.length < 2 && (
+                <p className="text-gray-500 text-sm mt-2">
+                  Type at least <strong>2 characters</strong> to search...
+                </p>
+              )}
+
+              {filteredNearbyStores.length > 0 && (
+                <ul className="mt-2 border rounded-md bg-white max-h-40 overflow-y-auto">
+                  {filteredNearbyStores.map((store, index) => (
+                    <li
+                      key={index}
+                      onClick={() => addNearByStore(store)}
+                      className="p-2 cursor-pointer hover:bg-gray-100"
+                    >
+                      {store}
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              {nearbyStore.length >= 2 && filteredNearbyStores.length === 0 && (
+                <p className="text-red-500 text-sm mt-2">No stores found.</p>
+              )}
+            </div>
+
+            {selectedNearbyStore.length>0 && (<div className="flex flex-wrap gap-2 p-2">
+              {selectedNearbyStore.map((store, i) => (
+                <Button
+                  key={i}
+                  variant="secondary"
+                  className="rounded-full px-4 py-2 flex items-center gap-2"
+                  onClick={() =>
+                    setSelectedNearbyStores((prev) =>
+                      prev.filter((s) => s !== store)
+                    )
+                  }
+                >
+                  {store} ✖
+                </Button>
+              ))}
+            </div>
+          )}
+
             <Button type="submit" className="w-full" disabled={loading}>
               {loading ? "Logging in..." : "Sign Up"}
             </Button>
